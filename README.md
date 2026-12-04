@@ -19,7 +19,8 @@ Pleasanter のテーマまわりを刷新する「テーマ改善」を予定し
 >
 > 次のマニュアルに沿って **手動で新規セットアップ** してください。  
 > ・[手動インストール（Windows）](https://pleasanter.org/ja/manual/setup/installation/install-manually/getting-started-pleasanter-windows/)  
-> ・[インストール手順の一覧（Linux 等）](https://pleasanter.org/ja/manual/setup/installation/)
+> ・[インストール手順の一覧（Linux 等）](https://pleasanter.org/ja/manual/setup/installation/)  
+> ・Docker で立ち上げる場合：「4. 確認・修正の手順」の「[Docker で立ち上げる場合](#docker-で立ち上げる場合方法a向け)」をご覧ください
 
 ---
 
@@ -151,6 +152,30 @@ python tools/check.py --repo <公開リポジトリを clone したフォルダ>
 4. 表示崩れ・エラーがあれば、スタイル／スクリプト／HTMLを **ドラフト** で修正します。
 5. 正式リリース後に切り替えます。
 
+### Docker で立ち上げる場合（方法A向け）
+
+Docker（docker compose）が使える環境では、動作確認モジュールを Docker で立ち上げることもできます。Pleasanter・CodeDefiner・PostgreSQL をまとめて新しく立てるので、**方法A** の「1. 動作確認モジュールの Pleasanter を、現在とは別の URL・別のデータベースで立ち上げます」にそのまま使えます。
+
+Docker Hub からイメージを取得するのではなく、Releases の `Pleasanter_1.5.8.10.zip` の中身から、お使いの PC でイメージを作ります。zip を使って手動でセットアップした場合と同じものが動きます。
+
+1. [Releases](https://github.com/Implem/Implem.Pleasanter.UiThemesPreflight/releases) から `Pleasanter_1.5.8.10.zip` と `PleasanterDocker.zip` をダウンロードします。
+2. `Pleasanter_1.5.8.10.zip` を展開し、できた `pleasanter` フォルダと同じ階層に、`PleasanterDocker.zip` の中の `compose.yaml`・`Dockerfile`・`.env` を置きます。
+3. `.env` のパスワードを変更します。
+4. 次のコマンドを順に実行します。
+
+    ```bash
+    docker compose build
+    docker compose run --rm codedefiner _rds /y /l "ja" /z "Asia/Tokyo"
+    docker compose up -d pleasanter
+    ```
+
+5. ブラウザで `http://localhost:50001` を開き、`Administrator` / `pleasanter` でログインします（初回ログイン時にパスワードの変更を求められます）。
+
+パラメータの変更方法や、停止・削除の方法は、`PleasanterDocker.zip` の中の README.md をご覧ください。
+
+> [!NOTE]
+> Docker で立ち上げる場合、データベースは PostgreSQL のみです。方法B・方法C（運用中のデータベースのコピーや、運用中のデータベースを参照する方法）では、冒頭でご案内している手動セットアップの手順をご利用ください。
+
 ---
 
 ## 5. 確認のポイント
@@ -231,6 +256,7 @@ python tools/check.py --repo <公開リポジトリを clone したフォルダ>
 
 - .NET 10
 - 対応データベース：PostgreSQL / SQL Server / MySQL
+- Docker（docker compose）でも立ち上げられます（データベースは PostgreSQL のみ。「4. 確認・修正の手順」の「Docker で立ち上げる場合」）
 - ライセンス：現行 Pleasanter に準じます
 - 動作確認モジュールは、運用環境とは別に（**別URL**で）立ち上げてください。接続先のデータベースは「4. 確認・修正の手順」の方法A〜Cから選べます
 
@@ -246,3 +272,4 @@ python tools/check.py --repo <公開リポジトリを clone したフォルダ>
 6. ドラフト機能マニュアル（修正の準備に使用）：<https://pleasanter.org/ja/manual/managers-guide/manage-table/common/draft/>
 7. GitHub Issue（不具合のご連絡）：<https://github.com/Implem/Implem.Pleasanter.UiThemesPreflight/issues>
 8. Pleasanter専用フォーム（不具合のご連絡）：<https://demo.pleasanter.org/forms/3453b7b4e51741f9a22956072cc7e443/new>
+9. Docker で立ち上げるためのファイル（PleasanterDocker.zip）：<https://github.com/Implem/Implem.Pleasanter.UiThemesPreflight/releases/download/1.5.8.10/PleasanterDocker.zip>
