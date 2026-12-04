@@ -156,22 +156,23 @@ python tools/check.py --repo <公開リポジトリを clone したフォルダ>
 
 Docker（docker compose）が使える環境では、動作確認モジュールを Docker で立ち上げることもできます。Pleasanter・CodeDefiner・PostgreSQL をまとめて新しく立てるので、**方法A** の「1. 動作確認モジュールの Pleasanter を、現在とは別の URL・別のデータベースで立ち上げます」にそのまま使えます。
 
-Docker Hub からイメージを取得するのではなく、Releases の `Pleasanter_1.5.8.10.zip` の中身から、お使いの PC でイメージを作ります。zip を使って手動でセットアップした場合と同じものが動きます。
+イメージは Docker Hub の `implem/pleasanter-preflight` から取得します（製品版の `implem/pleasanter` とは別のものです）。中身は Releases の `Pleasanter_1.5.8.10.zip` と同じです。
 
-1. [Releases](https://github.com/Implem/Implem.Pleasanter.UiThemesPreflight/releases) から `Pleasanter_1.5.8.10.zip` と `PleasanterDocker.zip` をダウンロードします。
-2. `Pleasanter_1.5.8.10.zip` を展開し、できた `pleasanter` フォルダと同じ階層に、`PleasanterDocker.zip` の中の `compose.yaml`・`Dockerfile`・`.env` を置きます。
-3. `.env` のパスワードを変更します。
-4. 次のコマンドを順に実行します。
+1. [Releases](https://github.com/Implem/Implem.Pleasanter.UiThemesPreflight/releases) から `PleasanterDocker.zip` をダウンロードし、展開します。
+2. `.env` のパスワードを変更します。
+3. 次のコマンドを順に実行します。
 
     ```bash
-    docker compose build
+    docker compose pull
     docker compose run --rm codedefiner _rds /y /l "ja" /z "Asia/Tokyo"
     docker compose up -d pleasanter
     ```
 
-5. ブラウザで `http://localhost:50001` を開き、`Administrator` / `pleasanter` でログインします（初回ログイン時にパスワードの変更を求められます）。
+   CodeDefiner の途中でライセンスの確認があり、`y` の入力を求められます。
 
-パラメータの変更方法や、停止・削除の方法は、`PleasanterDocker.zip` の中の README.md をご覧ください。
+4. ブラウザで `http://localhost:50001` を開き、`Administrator` / `pleasanter` でログインします（初回ログイン時にパスワードの変更を求められます）。
+
+Docker Hub からイメージを取得できない環境や、パラメータを既定値から変えて立ち上げたい場合は、`Pleasanter_1.5.8.10.zip` の中身から、お使いの PC でイメージを作ることもできます。その手順と、停止・削除の方法は、`PleasanterDocker.zip` の中の README.md をご覧ください。
 
 > [!NOTE]
 > Docker で立ち上げる場合、データベースは PostgreSQL のみです。方法B・方法C（運用中のデータベースのコピーや、運用中のデータベースを参照する方法）では、冒頭でご案内している手動セットアップの手順をご利用ください。
