@@ -168,8 +168,6 @@ Docker（docker compose）が使える環境では、動作確認モジュール
     docker compose up -d pleasanter
     ```
 
-   CodeDefiner の途中でライセンスの確認があり、`y` の入力を求められます。
-
 4. ブラウザで `http://localhost:50001` を開き、`Administrator` / `pleasanter` でログインします（初回ログイン時にパスワードの変更を求められます）。
 
 Docker Hub からイメージを取得できない環境や、パラメータを既定値から変えて立ち上げたい場合は、`Pleasanter_1.5.8.10.zip` の中身から、お使いの PC でイメージを作ることもできます。その手順と、停止・削除の方法は、`PleasanterDocker.zip` の中の README.md をご覧ください。
